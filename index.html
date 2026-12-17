@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LONEZ | Profile</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --blue:#64c5ff;
+  --neon:#38bdf8;
+  --ink:#eaf5ff;
+  --muted:#b7cbe2;
+  --panel:rgba(7,21,43,0.86);
+  --line:#2b517e;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:radial-gradient(ellipse at 50% 18%,#185188 0%,#092244 50%,#030916 100%);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(139,202,255,0.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(139,202,255,0.08) 1px,transparent 1px);
+  background-size:48px 48px;
+  transform:perspective(720px) rotateX(8deg) scale(1.18);
+  animation:gridmove 18s linear infinite;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:-25%;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 24% 32%,rgba(49,139,213,0.28),transparent 38%),
+    radial-gradient(ellipse at 76% 66%,rgba(112,103,255,0.24),transparent 42%);
+  animation:floatbg 12s ease-in-out infinite alternate;
+}
+@keyframes gridmove{to{background-position:0 96px,96px 0}}
+@keyframes floatbg{to{transform:translate(3.5%,-3%) rotate(4deg)}}
+
+.clock{
+  position:fixed;
+  z-index:20;
+  right:20px;
+  top:18px;
+  padding:11px 16px;
+  text-align:center;
+  background:rgba(9,24,49,0.88);
+  border:1px solid #4576ab;
+  border-radius:14px;
+  box-shadow:0 10px 28px rgba(0,0,0,0.45);
+  backdrop-filter:blur(12px);
+}
+.time{font-size:24px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.date{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+main{
+  position:relative;
+  z-index:1;
+  width:min(920px,92%);
+  margin:0 auto;
+  padding:72px 0 28px;
+}
+.hero{
+  min-height:68vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px 0;
+}
+.avatar-ring{
+  width:184px;
+  height:184px;
+  padding:6px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#4cc9ff,#7774ff,#c19aff);
+  box-shadow:0 0 28px rgba(76,170,255,0.6),0 0 68px rgba(115,106,255,0.35);
+  animation:bob 4s ease-in-out infinite;
+}
+.avatar{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center 22%;
+  border:4px solid #091b35;
+  background:#10294b;
+  display:block;
+}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+h1{
+  font-size:clamp(44px,8vw,74px);
+  margin:24px 0 8px;
+  letter-spacing:-2px;
+  font-weight:900;
+}
+.name-blue{
+  color:var(--neon);
+  text-shadow:0 0 12px rgba(56,189,248,0.85),0 0 32px rgba(2,132,199,0.7),0 0 58px rgba(14,165,233,0.45);
+}
+.subtitle{color:#c5e0fc;font-size:17px;letter-spacing:0.4px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.tag{
+  padding:8px 15px;
+  border:1px solid #4a85c0;
+  background:rgba(16,43,80,0.8);
+  border-radius:999px;
+  font-size:13.5px;
+}
+
+.panel{
+  margin:20px 0;
+  padding:24px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 16px 42px rgba(0,0,0,0.38);
+  backdrop-filter:blur(12px);
+}
+h2{font-size:21px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.accent{color:#82caff}
+p{color:#c5d8ef;line-height:1.8;margin:0}
+
+.smp-box{
+  margin-top:16px;
+  padding:15px 18px;
+  border:1px solid #366298;
+  border-radius:13px;
+  background:rgba(15,41,77,0.72);
+  line-height:1.9;
+  font-size:14.5px;
+}
+.smp-title{font-weight:800;font-size:16px;color:var(--blue);margin-bottom:6px}
+code.ip{
+  color:#eff8ff;
+  background:#091830;
+  border:1px solid #2b4f7a;
+  padding:2px 8px;
+  border-radius:6px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+.terminal{
+  border:1px solid #2c527f;
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(125deg,#071224,#0f2747);
+}
+.terminal-head{
+  padding:10px 14px;
+  border-bottom:1px solid #2c527f;
+  color:#aecbe9;
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.lights{color:#62b7ff;letter-spacing:5px}
+pre{
+  white-space:pre-wrap;
+  margin:0;
+  padding:18px 20px;
+  color:#dcecff;
+  font:600 13.5px/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+.music{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cover{
+  width:min(280px,100%);
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:12px;
+  border:1px solid #436c9c;
+  box-shadow:0 8px 24px rgba(0,0,0,0.45);
+  background:#0e2544;
+}
+.music-info{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.song-title{font-size:17px;font-weight:800;color:#f0f8ff}
+.song-sub{font-size:13.5px;color:#aec5e2}
+
+.btn{
+  margin-top:4px;
+  border:0;
+  border-radius:999px;
+  padding:11px 20px;
+  background:linear-gradient(120deg,#2e8be8,#7866f6);
+  color:#fff;
+  font-weight:750;
+  font-size:13.5px;
+  cursor:pointer;
+  box-shadow:0 8px 22px rgba(76,145,255,0.35);
+  transition:transform 0.16s ease,filter 0.16s ease;
+}
+.btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.btn-sm{padding:6px 12px;font-size:12px;margin-top:0}
+
+.fallback{
+  display:none;
+  margin-top:12px;
+  font-size:13.5px;
+  color:#b9cfe9;
+}
+.fallback a{color:#82caff;text-decoration:underline}
+
+footer{
+  text-align:center;
+  color:#93aecb;
+  padding:28px 0 16px;
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+@media(max-width:600px){
+  .clock{position:static;margin:14px auto 0;width:fit-content;padding:8px 14px}
+  .time{font-size:20px}
+  main{padding-top:16px}
+  .avatar-ring{width:150px;height:150px}
+  .panel{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="clock" aria-live="polite">
+  <div class="time" id="time">--:--:--</div>
+  <div class="date" id="date">Việt Nam</div>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="avatar-ring">
+      <img class="avatar" src="DUONG_DAN_HOAC_BASE64_AVATAR" alt="Avatar LONEZ">
+    </div>
+    <h1 class="name-blue">LONEZ</h1>
+    <div class="subtitle">Gamer <span class="accent">✦</span> Explorer <span class="accent">✦</span> Dreamer</div>
+    <div class="tags">
+      <span class="tag">⛏️ Minecraft</span>
+      <span class="tag">🔥 Free Fire</span>
+      <span class="tag">💙 Blue vibes</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="accent">✦</span> Giới thiệu bản thân</h2>
+    <p>Xin chào! Mình là <b>LONEZ</b>. Mình thích chơi <span class="accent">Minecraft</span> và <span class="accent">Free Fire</span>. Mình yêu thích khám phá, sáng tạo và luôn muốn thử những điều mới. Rất vui vì bạn đã ghé thăm góc nhỏ của mình!</p>
+    <div class="smp-box">
+      <div class="smp-title">⛏️ SERVER MINECRAFT SMP CHILL</div>
+      <div>☕ <b>Java:</b> <code class="ip">epoch.pikamc.vn:25715</code></div>
+      <div>🎮 <b>Phiên bản:</b> 1.7+</div>
+      <div>📱 <b>PE (Bedrock):</b> <code class="ip">epoch.pikamc.vn</code></div>
+      <div>🔌 <b>Cổng (port):</b> <code class="ip">25717</code></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="accent">⌘</span> Code / Whoami</h2>
+    <div class="terminal">
+      <div class="terminal-head">
+        <span><span class="lights">● ● ●</span> &nbsp; lonez@profile:~</span>
+        <button class="btn btn-sm" id="copy-whoami" type="button">Copy</button>
+      </div>
+      <pre id="whoami-text">&gt; whoami
+
+LONEZ
+
+Gamer
+Minecraft Player
+Free Fire Player
+
+Status: Online
+Building something cool...</pre>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="accent">♫</span> Góc âm nhạc</h2>
+    <div class="music">
+      <img class="cover" src="saveme_clean.jpg" alt="Save Me">
+      <div class="music-info">
+        <div class="song-title">Save Me</div>
+        <div class="song-sub">Ấn mở bài hát</div>
+        <button class="btn" id="start" type="button">▶ MỞ BÀI HÁT</button>
+      </div>
+    </div>
+    <p class="fallback" id="music-fallback">
+      Nếu trình phát không tự mở, <a href="https://www.youtube.com/results?search_query=DEAMN+Save+Me" target="_blank" rel="noopener">mở bài Save Me trên YouTube</a>.
+    </p>
+  </section>
+
+  <footer>MADE WITH ♥ BY <b style="color:#c4e3ff">LONEZ</b></footer>
+</main>
+
+<script>
+function updateClock(){
+  const now = new Date();
+  document.getElementById('time').textContent = new Intl.DateTimeFormat('vi-VN',{
+    timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false
+  }).format(now);
+  document.getElementById('date').textContent = new Intl.DateTimeFormat('vi-VN',{
+    timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'
+  }).format(now);
+}
+updateClock();
+setInterval(updateClock,1000);
+
+document.getElementById('copy-whoami').addEventListener('click',async(e)=>{
+  const txt = document.getElementById('whoami-text').textContent.trim();
+  const btn = e.currentTarget;
+  try{
+    await navigator.clipboard.writeText(txt);
+    btn.textContent = 'Đã copy';
+    setTimeout(()=>btn.textContent = 'Copy',1500);
+  }catch(_){
+    btn.textContent = 'Lỗi copy';
+    setTimeout(()=>btn.textContent = 'Copy',1500);
+  }
+});
+
+document.getElementById('start').addEventListener('click',(e)=>{
+  const btn = e.currentTarget;
+  document.getElementById('music-fallback').style.display = 'block';
+  btn.textContent = '♫ ĐÃ MỞ BÀI: SAVE ME';
+  window.open('https://www.youtube.com/results?search_query=DEAMN+Save+Me','_blank','noopener');
+});
+</script>
+</body>
+</html>
